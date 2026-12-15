@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1B1512">
+  <title>Mangal City — Панель управления меню</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Golos+Text:wght@400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section class="auth-screen" data-auth-screen>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true">🔥</span>
+        <div>
+          <h1>MANGAL CITY</h1>
+          <p>Админ-панель меню</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label class="field">
+          <span>E-mail администратора</span>
+          <input type="email" name="email" required autocomplete="username" placeholder="admin@mangalcity.kz">
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+        </label>
+        <p class="form-error" data-login-error hidden></p>
+        <button type="submit" class="btn-gold btn-full" data-login-btn>Войти в админку</button>
+      </form>
+
+      <div class="demo-box" data-demo-box hidden>
+        <p>База Supabase ещё не подключена (или страница открыта локально). Вы можете посмотреть интерфейс админки в демо-режиме:</p>
+        <button type="button" class="btn-outline btn-full" data-enter-demo>Открыть демо-режим админки</button>
+      </div>
+
+      <a class="back-link" href="../index.html">← Вернуться в меню ресторана</a>
+    </div>
+  </section>
+
+  <!-- ==================== ADMIN WORKSPACE ==================== -->
+  <div class="admin-app" data-admin-app hidden>
+    <header class="admin-header">
+      <div class="admin-header__inner">
+        <div class="admin-brand">
+          <span class="brand-mark" aria-hidden="true">🔥</span>
+          <div>
+            <strong>MANGAL CITY</strong>
+            <span class="admin-sub" data-admin-status>Управление меню</span>
+          </div>
+        </div>
+        <div class="admin-header__actions">
+          <a class="btn-outline btn-sm" href="../index.html" target="_blank">Открыть меню ↗</a>
+          <button type="button" class="btn-ghost btn-sm" data-logout-btn>Выйти</button>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab is-active" data-tab="items">Блюда</button>
+        <button type="button" class="admin-tab" data-tab="categories">Категории</button>
+        <button type="button" class="admin-tab" data-tab="settings">Настройки и акция</button>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <!-- DEMO BANNER -->
+      <div class="demo-banner" data-demo-banner hidden>
+        <strong>Демо-режим:</strong> изменения сохраняются временно в браузере (подключите Supabase на Vercel для реального сохранения для всех гостей).
+      </div>
+
+      <!-- ==================== TAB 1: ITEMS ==================== -->
+      <section class="tab-panel is-active" data-panel="items">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Всего блюд</span>
+            <strong data-stat-total>0</strong>
+          </div>
+          <div class="stat-card">
+            <span>В наличии</span>
+            <strong class="text-green" data-stat-active>0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Заморожено ❄️</span>
+            <strong class="text-ice" data-stat-frozen>0</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="input-search" id="admin-search" placeholder="Поиск по названию блюда...">
+          <select id="admin-cat-filter" class="input-select" aria-label="Фильтр по категории">
+            <option value="all">Все категории</option>
+          </select>
+          <button type="button" class="btn-gold" data-new-item>+ Добавить блюдо</button>
+        </div>
+
+        <div class="status-pills" role="group" aria-label="Фильтр по статусу">
+          <button type="button" class="status-pill is-active" data-status-filter="all">Все</button>
+          <button type="button" class="status-pill" data-status-filter="available">В наличии</button>
+          <button type="button" class="status-pill" data-status-filter="frozen">Замороженные (стоп-лист) ❄️</button>
+          <button type="button" class="status-pill" data-status-filter="hits">Хиты ★</button>
+        </div>
+
+        <div class="items-list" data-items-list></div>
+      </section>
+
+      <!-- ==================== TAB 2: CATEGORIES ==================== -->
+      <section class="tab-panel" data-panel="categories">
+        <div class="panel-head">
+          <h2>Разделы меню</h2>
+          <button type="button" class="btn-gold" data-new-category>+ Новая категория</button>
+        </div>
+        <div class="cats-list" data-cats-list></div>
+      </section>
+
+      <!-- ==================== TAB 3: SETTINGS ==================== -->
+      <section class="tab-panel" data-panel="settings">
+        <div class="panel-head">
+          <h2>Контакты, график и акция доставки</h2>
+        </div>
+
+        <form id="settings-form" class="settings-card">
+          <div class="form-grid">
+            <label class="field">
+              <span>Номер WhatsApp для заказов (только цифры, с 7)</span>
+              <input type="text" name="whatsapp_phone" required placeholder="77761121005">
+            </label>
+            <label class="field">
+              <span>График работы</span>
+              <input type="text" name="hours" required placeholder="11:00 – 23:00">
+            </label>
+            <label class="field">
+              <span>Основной телефон (отображение)</span>
+              <input type="text" name="phone_primary" required placeholder="+7 776 112 1005">
+            </label>
+            <label class="field">
+              <span>Дополнительный телефон</span>
+              <input type="text" name="phone_secondary" placeholder="+7 778 127 7136">
+            </label>
+            <label class="field">
+              <span>Адрес (RU)</span>
+              <input type="text" name="address_ru" required placeholder="27-й микрорайон, 71">
+            </label>
+            <label class="field">
+              <span>Адрес (KZ)</span>
+              <input type="text" name="address_kz" required placeholder="27-ші шағын аудан, 71">
+            </label>
+          </div>
+
+          <hr class="divider">
+          <h3 class="sub-title">Акция на доставку</h3>
+          <div class="form-grid form-grid--3">
+            <label class="field">
+              <span>Порог акции (₸)</span>
+              <input type="number" name="delivery_threshold" min="0" step="100" required>
+            </label>
+            <label class="field">
+              <span>Обычная доставка (₸)</span>
+              <input type="number" name="delivery_fee_standard" min="0" step="50" required>
+            </label>
+            <label class="field">
+              <span>Доставка по акции (₸)</span>
+              <input type="number" name="delivery_fee_discounted" min="0" step="50" required>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-gold" data-save-settings-btn>Сохранить настройки</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== ITEM EDITOR MODAL ==================== -->
+  <dialog class="modal" id="item-modal" aria-label="Редактор блюда">
+    <form id="item-form" class="modal-card">
+      <div class="modal-head">
+        <h3 data-item-modal-title>Новое блюдо</h3>
+        <button type="button" class="modal-close" data-close-item-modal>×</button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" name="id">
+
+        <div class="photo-uploader">
+          <img class="photo-preview" src="../assets/img/shashlik-lamb.jpg" alt="" data-item-photo-preview>
+          <div class="photo-uploader__controls">
+            <label class="btn-outline btn-sm upload-label">
+              Загрузить фото (с телефона / ПК)
+              <input type="file" accept="image/jpeg,image/png,image/webp" hidden data-item-photo-file>
+            </label>
+            <select class="input-select input-select--sm" data-item-photo-preset>
+              <option value="">Или выбрать из галереи ресторана...</option>
+            </select>
+            <input type="text" name="image_url" class="input-url" placeholder="Ссылка на фото (assets/img/... или https://...)">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label class="field field--full">
+            <span>Название блюда *</span>
+            <input type="text" name="name" required maxlength="140" placeholder="Например: Шашлык из баранины">
+          </label>
+          <label class="field">
+            <span>Категория *</span>
+            <select name="category_id" required data-item-cat-select></select>
+          </label>
+          <label class="field">
+            <span>Цена (₸) *</span>
+            <input type="number" name="price" required min="0" step="10" placeholder="1790">
+          </label>
+          <label class="field">
+            <span>Вес / порция</span>
+            <input type="text" name="unit" maxlength="60" placeholder="100 г / Порция / 0,4 л">
+          </label>
+          <label class="field">
+            <span>Порядок (меньше — выше)</span>
+            <input type="number" name="sort_order" min="0" step="10" value="100">
+          </label>
+          <label class="field field--full">
+            <span>Состав / описание</span>
+            <textarea name="description" rows="2" maxlength="1000" placeholder="Ингредиенты и особенности подачи..."></textarea>
+          </label>
+        </div>
+
+        <div class="toggles-row">
+          <label class="check-card">
+            <input type="checkbox" name="is_available" checked>
+            <span>В наличии (снять галочку — заморозить ❄️)</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="is_hit">
+            <span>Отметить как «Хит» ★</span>
+          </label>
+        </div>
+
+        <div class="variants-box">
+          <div class="variants-head">
+            <span>Варианты / объёмы (необязательно — для лимонадов, баскетов, напитков)</span>
+            <button type="button" class="btn-outline btn-xs" data-add-variant>+ Вариант</button>
+          </div>
+          <div class="variants-list" data-variants-list></div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-danger" data-delete-item-modal hidden>Удалить</button>
+        <div class="modal-foot__right">
+          <button type="button" class="btn-ghost" data-close-item-modal>Отмена</button>
+          <button type="submit" class="btn-gold" data-save-item-btn>Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ==================== CATEGORY EDITOR MODAL ==================== -->
+  <dialog class="modal" id="cat-modal" aria-label="Редактор категории">
+    <form id="cat-form" class="modal-card modal-card--sm">
+      <div class="modal-head">
+        <h3 data-cat-modal-title>Новая категория</h3>
+        <button type="button" class="modal-close" data-close-cat-modal>×</button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label class="field field--full">
+            <span>Название (Русский) *</span>
+            <input type="text" name="name_ru" required maxlength="80" placeholder="Например: Десерты">
+          </label>
+          <label class="field field--full">
+            <span>Название (Қазақша)</span>
+            <input type="text" name="name_kz" maxlength="80" placeholder="Мысалы: Тәттілер">
+          </label>
+          <label class="field field--full">
+            <span>Фото категории (URL или из галереи)</span>
+            <select class="input-select input-select--sm" data-cat-photo-preset style="margin-bottom:6px;">
+              <option value="">Выбрать из галереи...</option>
+            </select>
+            <input type="text" name="image_url" placeholder="assets/img/combo-platter.jpg">
+          </label>
+          <label class="field">
+            <span>Порядок</span>
+            <input type="number" name="sort_order" min="0" step="10" value="130">
+          </label>
+          <label class="check-card" style="align-self:end;">
+            <input type="checkbox" name="is_active" checked>
+            <span>Показывать в меню</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn-danger" data-delete-cat-modal hidden>Удалить</button>
+        <div class="modal-foot__right">
+          <button type="button" class="btn-ghost" data-close-cat-modal>Отмена</button>
+          <button type="submit" class="btn-gold">Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" data-toast hidden></div>
+
+  <script defer src="../js/menu-data.js"></script>
+  <script defer src="admin.js"></script>
+</body>
+</html>
