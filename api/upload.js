@@ -1,4 +1,4 @@
-import { checkSameOrigin, getEnv, json, verifyAdminSession } from './_supabase.js';
+import { authHeaders, checkSameOrigin, getEnv, json, verifyAdminSession } from './_supabase.js';
 
 const ALLOWED_TYPES = {
   'image/jpeg': 'jpg',
@@ -41,8 +41,7 @@ export default {
       const res = await fetch(uploadUrl, {
         method: 'POST',
         headers: {
-          apikey: secretKey,
-          Authorization: `Bearer ${secretKey}`,
+          ...authHeaders(secretKey),
           'Content-Type': contentType,
           'x-upsert': 'false',
         },

@@ -8,8 +8,10 @@ export function json(body, status = 200, headers = {}) {
 }
 
 export function getEnv() {
+  const rawUrl = process.env.SUPABASE_URL?.trim() || '';
+  const url = rawUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
   return {
-    url: process.env.SUPABASE_URL?.trim() || '',
+    url,
     secretKey: process.env.SUPABASE_SECRET_KEY?.trim() || '',
     publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY?.trim() || '',
     adminIds: (process.env.ADMIN_USER_ID || '')
@@ -19,13 +21,19 @@ export function getEnv() {
   };
 }
 
+export function authHeaders(key) {
+  // Legacy JWT keys (eyJ...) also use Authorization: Bearer; new sb_secret_ / sb_publishable_ keys use apikey only.
+  return key.startsWith('eyJ')
+    ? { apikey: key, Authorization: `Bearer ${key}` }
+    : { apikey: key };
+}
+
 export function sbFetch(path, key, init = {}) {
   const { url } = getEnv();
   return fetch(new URL(path, url), {
     ...init,
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...authHeaders(key),
       'Content-Type': 'application/json',
       ...init.headers,
     },
