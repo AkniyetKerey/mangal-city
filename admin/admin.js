@@ -73,9 +73,9 @@
   }
 
   function resolveImg(src) {
-    if (!src) return '../assets/img/shashlik-lamb.jpg';
-    if (/^(https?:|data:|\/|\.\.\/)/.test(src)) return src;
-    return `../${src}`;
+    if (!src) return '/assets/img/shashlik-lamb.jpg';
+    if (/^(https?:|data:|\/)/.test(src)) return src;
+    return `/${src.replace(/^\.\.\//, '')}`;
   }
 
   function fmtPrice(num) {

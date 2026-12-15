@@ -6,11 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#1B1512">
   <title>Mangal City — Панель управления меню</title>
-  <link rel="icon" href="../favicon.svg">
+  <link rel="icon" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Golos+Text:wght@400..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
   <!-- ==================== LOGIN SCREEN ==================== -->
@@ -24,7 +24,7 @@
         </div>
       </div>
 
-      <form id="login-form" class="auth-form">
+      <form id="login-form" class="auth-form" method="post">
         <label class="field">
           <span>E-mail администратора</span>
           <input type="email" name="email" required autocomplete="username" placeholder="admin@mangalcity.kz">
@@ -42,7 +42,7 @@
         <button type="button" class="btn-outline btn-full" data-enter-demo>Открыть демо-режим админки</button>
       </div>
 
-      <a class="back-link" href="../index.html">← Вернуться в меню ресторана</a>
+      <a class="back-link" href="/">← Вернуться в меню ресторана</a>
     </div>
   </section>
 
@@ -58,7 +58,7 @@
           </div>
         </div>
         <div class="admin-header__actions">
-          <a class="btn-outline btn-sm" href="../index.html" target="_blank">Открыть меню ↗</a>
+          <a class="btn-outline btn-sm" href="/" target="_blank">Открыть меню ↗</a>
           <button type="button" class="btn-ghost btn-sm" data-logout-btn>Выйти</button>
         </div>
       </div>
@@ -191,7 +191,7 @@
         <input type="hidden" name="id">
 
         <div class="photo-uploader">
-          <img class="photo-preview" src="../assets/img/shashlik-lamb.jpg" alt="" data-item-photo-preview>
+          <img class="photo-preview" src="/assets/img/shashlik-lamb.jpg" alt="" data-item-photo-preview>
           <div class="photo-uploader__controls">
             <label class="btn-outline btn-sm upload-label">
               Загрузить фото (с телефона / ПК)
@@ -310,7 +310,7 @@
 
   <div class="toast" data-toast hidden></div>
 
-  <script defer src="../js/menu-data.js"></script>
-  <script defer src="admin.js"></script>
+  <script defer src="/js/menu-data.js"></script>
+  <script defer src="/admin/admin.js"></script>
 </body>
 </html>
